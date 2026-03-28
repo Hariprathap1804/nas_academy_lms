@@ -16,6 +16,8 @@ Remotes: `origin` → iqmathanalytics; `personal` → `https://Hariprathap1804@g
 
 After the fork has `main`, Netlify site **nas-academy-lms** (linked to that repo) will build on push. Set `VITE_API_URL` and other `VITE_*` vars in Netlify **Site configuration → Environment variables**.
 
+**Netlify “preparing repo” / error 128 / host key:** The [Netlify GitHub App](https://docs.netlify.com/configure-builds/repo-permissions/) must have access to **`Hariprathap1804/nas_academy_lms`** (GitHub → **Settings → Applications → Netlify → Configure** → repository access). If that still fails, use **GitHub Actions** (`.github/workflows/deploy-frontend-netlify.yml`): add repo secrets `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID`, and `VITE_API_URL`, then turn off Netlify’s automatic Git builds (**Site configuration → Builds → Stop builds**) so only the workflow deploys.
+
 ## 🏗️ Project Architecture
 This project is divided into two main parts:
 - **Backend:** FastAPI, PostgreSQL, SQLAlchemy, Asyncpg, Python-Jose (JWT Authentication)
