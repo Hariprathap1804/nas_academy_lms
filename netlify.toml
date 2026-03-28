@@ -1,7 +1,12 @@
 [build]
   base = "."
-  command = "npm --prefix frontend run build"
+  # Install devDependencies (typescript, vite, etc.); Netlify defaults omit them and `tsc` is missing.
+  command = "npm ci --prefix frontend && npm --prefix frontend run build"
   publish = "frontend/dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_CONFIG_PRODUCTION = "false"
 
 [[redirects]]
   from = "/*"
